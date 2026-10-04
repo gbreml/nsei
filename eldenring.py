@@ -1,9 +1,9 @@
 import random
 
 def classe():
-    print("1- Needle knight Leda")
-    print("2- Preceptor Selluvis")
-    print("3- Sir Ansbach")
+    print("1- Leda")
+    print("2- Selluvis")
+    print("3- Ansbach")
 
     while True:
         sla = input("Escolha um personagem: ")
@@ -11,7 +11,7 @@ def classe():
         if sla == "1":
             return "Leda", 120, 25
         elif sla == "2":
-            return "Sellen", 80, 35
+            return "Selluvis", 80, 35
         elif sla == "3":
             return "Ansbach", 90, 30
         else:
@@ -21,9 +21,9 @@ def classe():
 def boss():
     lista = []
 
-    lista.append(["Rellana,twin moon knight", 120, 25])
-    lista.append(["Messmer,the impaler", 110, 35])
-    lista.append(["Malenia,goddess of rot", 100, 15])
+    lista.append(["Rellana", 120, 25])
+    lista.append(["Messmer", 110, 35])
+    lista.append(["Malenia", 100, 15])
 
     print("\n=== bosses ===")
 
@@ -74,7 +74,7 @@ def jogo(vida, ataque, chefe):
 
             print(nome, "causou", danoChefe, "de dano")
 
-            if nome == "Malenia,goddess of rot":
+            if nome == "Malenia":
                 vidaBoss = vidaBoss + danoChefe
                 print("Malenia recuperou",danoChefe,"de vida")
 
@@ -95,6 +95,7 @@ def jogo(vida, ataque, chefe):
 
         else:
             print("opçao inválida")
+            
 
 
 nomeClasse, vida, ataque = classe()
