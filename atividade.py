@@ -13,7 +13,7 @@ CREATE TABLE servicos(
 )
 """)
 
-for i in range(4):
+for i in range(2):
     nome_cliente = input("\ninforme o nome do cliente: ")
     equip = input("\ninforme o equipamento: ")
     servicos = input("\ninforme o serviço: ")
@@ -22,8 +22,17 @@ for i in range(4):
     cursor.execute("INSERT INTO servicos VALUES (NULL,?,?,?,?)",(nome_cliente,equip,servicos,valor))
 
 conexao.commit()
+print("serviços:")
 cursor.execute("SELECT*FROM servicos")
 print(cursor.fetchall())
 
+print("\nserviços acima de 100 reais:")
+cursor.execute("SELECT * FROM servicos WHERE valor > 100")
+print(cursor.fetchall())
 
+print("\nValor total dos serviços:")
+cursor.execute("SELECT SUM(valor) FROM servicos")
+print(cursor.fetchall())
+
+conexao.close()
 
